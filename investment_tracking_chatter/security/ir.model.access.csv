@@ -1,0 +1,26 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_alfa_service_alfa,alfa.job.service alfa,model_alfa_job_service,group_investment_alfa,1,1,1,1
+access_alfa_wip_alfa,alfa.job.wip alfa,model_alfa_job_wip,group_investment_alfa,1,1,1,1
+access_alfa_quotation_alfa,alfa.job.quotation alfa,model_alfa_job_quotation,group_investment_alfa,1,1,1,1
+access_alfa_funding_alfa,alfa.investor.funding alfa,model_alfa_investor_funding,group_investment_alfa,1,1,1,1
+access_alfa_bill_alfa,alfa.project.vendor.bill alfa,model_alfa_project_vendor_bill,group_investment_alfa,1,1,1,1
+access_alfa_payment_alfa,alfa.customer.payment alfa,model_alfa_customer_payment,group_investment_alfa,1,1,1,1
+access_alfa_service_investor,alfa.job.service investor,model_alfa_job_service,group_investment_investor,1,0,0,0
+access_alfa_wip_investor,alfa.job.wip investor,model_alfa_job_wip,group_investment_investor,1,0,0,0
+access_alfa_quotation_investor,alfa.job.quotation investor,model_alfa_job_quotation,group_investment_investor,1,0,0,0
+access_alfa_funding_investor,alfa.investor.funding investor,model_alfa_investor_funding,group_investment_investor,1,0,0,0
+access_alfa_bill_investor,alfa.project.vendor.bill investor,model_alfa_project_vendor_bill,group_investment_investor,1,0,0,0
+access_alfa_payment_investor,alfa.customer.payment investor,model_alfa_customer_payment,group_investment_investor,1,0,0,0
+access_alfa_delivery_order_master,alfa.delivery.order.master,model_alfa_delivery_order,investment_tracking_chatter.group_investment_master,1,1,1,1
+access_alfa_delivery_order_alfa,alfa.delivery.order.alfa,model_alfa_delivery_order,investment_tracking_chatter.group_investment_alfa,1,1,1,1
+access_alfa_delivery_order_investor,alfa.delivery.order.investor,model_alfa_delivery_order,investment_tracking_chatter.group_investment_investor,1,1,0,0
+access_alfa_delivery_order_driver,alfa.delivery.order.driver,model_alfa_delivery_order,investment_tracking_chatter.group_investment_driver,1,1,0,0
+access_alfa_customer_invoice_alfa,alfa.customer.invoice alfa,model_alfa_customer_invoice,group_investment_alfa,1,1,1,1
+access_alfa_customer_invoice_investor,alfa.customer.invoice investor,model_alfa_customer_invoice,group_investment_investor,1,0,0,0
+access_alfa_delivery_order_line_master,alfa.delivery.order.line.master,model_alfa_delivery_order_line,investment_tracking_chatter.group_investment_master,1,1,1,1
+access_alfa_delivery_order_line_alfa,alfa.delivery.order.line.alfa,model_alfa_delivery_order_line,investment_tracking_chatter.group_investment_alfa,1,1,1,1
+access_alfa_delivery_order_line_driver,alfa.delivery.order.line.driver,model_alfa_delivery_order_line,investment_tracking_chatter.group_investment_driver,1,1,1,1
+access_alfa_customer_invoice_line_alfa,alfa.customer.invoice.line alfa,model_alfa_customer_invoice_line,group_investment_alfa,1,1,1,1
+access_alfa_customer_invoice_line_investor,alfa.customer.invoice.line investor,model_alfa_customer_invoice_line,group_investment_investor,1,0,0,0
+access_alfa_job_quotation_line_alfa,alfa.job.quotation.line alfa,model_alfa_job_quotation_line,group_investment_alfa,1,1,1,1
+access_alfa_job_wip_detail_alfa,alfa.job.wip.detail alfa,model_alfa_job_wip_detail,group_investment_alfa,1,1,1,1

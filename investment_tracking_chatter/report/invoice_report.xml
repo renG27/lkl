@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_customer_invoice" model="ir.actions.report">
+        <field name="name">Customer Invoice</field>
+        <field name="model">alfa.customer.invoice</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">investment_tracking_chatter.template_customer_invoice</field>
+        <field name="report_file">investment_tracking_chatter.template_customer_invoice</field>
+        <field name="paperformat_id" ref="investment_tracking_chatter.paperformat_invoice"/>
+        <field name="print_report_name">'Invoice - %s' % (object.name or 'INV')</field>
+        <field name="binding_model_id" ref="model_alfa_customer_invoice"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="template_customer_invoice">
+        <t t-call="investment_tracking_chatter.custom_main_layout">
+            <t t-foreach="docs" t-as="doc">
+                <div class="page" style="font-size: 11px;">
+                    <div class="row mt-4 mb-4">
+                        <div class="col-7">
+                            <h3 t-field="doc.env.company.name"/>
+                        </div>
+                        <div class="col-5">
+                            <div class="row">
+                                <div class="col-4"><strong>DATE</strong></div>
+                                <div class="col-8">: <span t-field="doc.invoice_date" t-options='{"widget": "date", "format": "dd MMMM yyyy"}'/></div>
+                            </div>
+                            <div class="row">
+                                <div class="col-4"><strong>INV. NO</strong></div>
+                                <div class="col-8">: <span t-field="doc.name"/></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-4">
+                        <div class="col-6">
+                            <strong>BILL TO:</strong>
+                            <div t-field="doc.partner_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                        </div>
+                        <div class="col-6">
+                            <strong>SHIP TO:</strong><br/>
+                            <span t-out="doc.ship_to_address or ''"/>
+                        </div>
+                    </div>
+
+                    <table class="table table-sm table-bordered mt-4">
+                        <thead class="text-center">
+                            <tr>
+                                <th>SALES</th>
+                                <th>PAYMENT TERMS</th>
+                                <th>DUE DATE</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-center">
+                            <tr>
+                                <td><span t-field="doc.salesperson_id.name"/></td>
+                                <td></td>
+                                <td><span t-field="doc.due_date" t-options='{"widget": "date"}'/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <table class="table table-sm mt-4">
+                        <thead>
+                            <tr>
+                                <th style="width: 60%;">DESCRIPTION</th>
+                                <th class="text-right">UNIT PRICE</th>
+                                <th class="text-right">LINE TOTAL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="doc.invoice_line_ids" t-as="line">
+                                <td><span t-field="line.name"/></td>
+                                <td class="text-right"><span t-field="line.unit_price" t-options='{"widget": "monetary", "display_currency": doc.env.company.currency_id}'/></td>
+                                <td class="text-right"><span t-field="line.line_total" t-options='{"widget": "monetary", "display_currency": doc.env.company.currency_id}'/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="clearfix">
+                        <div class="row">
+                            <div class="col-8">
+                                <p><strong>SPECIAL NOTES &amp; INSTRUCTIONS:</strong></p>
+                                <p><span t-out="doc.special_notes or ''"/></p>
+                            </div>
+                            <div id="total" class="col-4">
+                                <table class="table table-sm">
+                                    <tr class="border-black o_total">
+                                        <td><strong>GRAND TOTAL</strong></td>
+                                        <td class="text-right">
+                                            <span t-field="doc.amount_total"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="footer">
+                        <div class="row">
+                            <div class="col-8">
+                                <p><strong>MAKE ALL CHECK PAYABLE TO <span t-esc="doc.bank_account_holder or ''"/></strong></p>
+                                <p>
+                                    ACCOUNT : <span t-field="doc.bank_account_number"/><br/>
+                                    BANK NAME : <span t-field="doc.bank_name"/><br/>
+                                    A/N : <span t-field="doc.bank_account_holder"/>
+                                </p>
+                            </div>
+                            <div class="col-4 text-center">
+                                <p><strong>BEST REGARDS</strong></p>
+                                <div style="height: 40px;"></div>
+                                <p>
+                                    <u><strong t-field="doc.signer_name"/></u><br/>
+                                    <span t-field="doc.signer_position"/>
+                                </p>
+                            </div>
+                        </div>
+                         <div class="row mt-3 text-center" style="border-top: 1px solid #dee2e6; padding-top: 5px; font-size: 9px;">
+                             <div class="col-12">
+                                <span>IF ANY QUESTIONS CONCERNING THIS INVOICE CONTACT: <span t-field="doc.salesperson_id.name"/> (<span t-field="doc.salesperson_id.phone"/>)</span>
+                                <br/>
+                                <strong>THANK YOU FOR YOUR BUSINESS</strong>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

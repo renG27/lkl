@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_alfa_job_quotation_chatter" model="ir.sequence">
+            <field name="name">Alfa Job Quotation (Chatter)</field>
+            <field name="code">alfa.job.quotation.chatter</field>
+            <field name="prefix">Q-CH/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_alfa_job_wip_chatter" model="ir.sequence">
+            <field name="name">Alfa Job Order (Chatter)</field>
+            <field name="code">alfa.job.wip.chatter</field>
+            <field name="prefix">J-CH/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_alfa_investor_funding" model="ir.sequence">
+            <field name="name">Alfa Investor Funding</field>
+            <field name="code">alfa.investor.funding</field>
+            <field name="prefix">FUND/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_alfa_project_vendor_bill" model="ir.sequence">
+            <field name="name">Alfa Vendor Bill</field>
+            <field name="code">alfa.project.vendor.bill</field>
+            <field name="prefix">BILL/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_alfa_customer_payment" model="ir.sequence">
+            <field name="name">Alfa Customer Payment</field>
+            <field name="code">alfa.customer.payment</field>
+            <field name="prefix">PAY/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_alfa_customer_invoice" model="ir.sequence">
+            <field name="name">Customer Invoice Sequence</field>
+            <field name="code">alfa.customer.invoice</field>
+            <field name="prefix">INV/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

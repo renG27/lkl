@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_surat_jalan" model="ir.actions.report">
+        <field name="name">Surat Jalan</field>
+        <field name="model">alfa.delivery.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">investment_tracking_chatter.template_surat_jalan</field>
+        <field name="report_file">investment_tracking_chatter.template_surat_jalan</field>
+        <field name="paperformat_id" ref="investment_tracking_chatter.paperformat_surat_jalan"/>
+        <field name="print_report_name">'Surat Jalan - %s' % (object.job_name or 'SJ')</field>
+        <field name="binding_model_id" ref="model_alfa_delivery_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="template_surat_jalan">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="datetime" t-value="datetime"/>
+                <t t-call="web.basic_layout">
+                    <div class="page" style="font-size: 11px;">
+                        <div class="row">
+                            <div class="col-7">
+                                <img t-if="doc.env.company.logo" t-att-src="image_data_uri(doc.env.company.logo)" style="max-height: 60px;" alt="Logo"/>
+                                <strong class="d-block" t-field="doc.env.company.name"/>
+                                <div t-field="doc.env.company.partner_id" 
+                                     t-options='{"widget": "contact", "fields": ["address"], "no_marker": True}'/>
+                            </div>
+                            <div class="col-5">
+                                <div class="p-2" style="border: 1px solid black;">
+                                    <h5 class="text-center mb-2"><strong>SURAT JALAN MUAT / BONGKAR</strong></h5>
+                                    <div class="row">
+                                        <div class="col-5"><strong>No. Surat Jalan</strong></div>
+                                        <div class="col-7">: <span t-field="doc.name"/></div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-5"><strong>Tanggal</strong></div>
+                                        <div class="col-7">: <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d %B %Y')"/></div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-5"><strong>Kepada Yth</strong></div>
+                                        <div class="col-7">: <span t-field="doc.partner_id.name"/></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <table class="table table-sm table-bordered mt-2" style="border: 1px solid black;">
+                           <tr style="border: 1px solid black;">
+                                <td class="align-middle" style="width: 25%; border: 1px solid black;"><strong>NO POL</strong></td>
+                                <td class="align-middle" style="width: 25%; border: 1px solid black;"><span t-field="doc.no_polisi"/></td>
+                                <td class="align-middle" style="width: 25%; border: 1px solid black;"><strong>TRANSPORTER</strong></td>
+                                <td class="align-middle" style="width: 25%; border: 1px solid black;"><span t-field="doc.transporter_name"/></td>
+                            </tr>
+                            <tr style="border: 1px solid black;">
+                                <td class="align-middle" style="border: 1px solid black;"><strong>PELAYARAN / DEPO</strong></td>
+                                <td class="align-middle" style="border: 1px solid black;"><span t-field="doc.pelayaran_depo"/></td>
+                                <td class="align-middle" style="border: 1px solid black;"><strong>STACK FULL DI</strong></td>
+                                <td class="align-middle" style="border: 1px solid black;"><span t-field="doc.stack_full_di"/></td>
+                            </tr>
+                            <tr>
+                                <td class="align-middle"><strong>JENIS KENDARAAN</strong></td>
+                                <td class="align-middle" colspan="3"><span t-field="doc.jenis_kendaraan"/></td>
+                            </tr>
+                        </table>
+
+                        <table class="table table-sm table-bordered mt-2" style="border: 1px solid black;">
+                            <thead class="text-center">
+                                <tr>
+                                    <th style="width: 4%; border: 1px solid black;"><strong>NO</strong></th>
+                                    <th style="width: 15%; border: 1px solid black;"><strong>TUJUAN</strong></th>
+                                    <th style="width: 15%; border: 1px solid black;"><strong>NO CONTAINER</strong></th>
+                                    <th style="width: 21%; border: 1px solid black;"><strong>JENIS BARANG</strong></th>
+                                    <th style="width: 10%; border: 1px solid black;"><strong>JUMLAH</strong></th>
+                                    <th style="width: 15%; border: 1px solid black;"><strong>TONASE/CBM</strong></th>
+                                    <th style="width: 20%; border: 1px solid black;"><strong>KETERANGAN</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="i" t-value="1"/>
+                                <t t-foreach="doc.delivery_line_ids" t-as="line">
+                                    <tr style="border: 1px solid black;">
+                                        <td class="text-center" style="border: 1px solid black;"><t t-esc="i"/><t t-set="i" t-value="i+1"/></td>
+                                        <td style="border: 1px solid black;"><span t-field="line.tujuan"/></td>
+                                        <td style="border: 1px solid black;"><span t-field="line.no_container"/></td>
+                                        <td style="border: 1px solid black;"><span t-field="line.jenis_barang"/></td>
+                                        <td class="text-center" style="border: 1px solid black;"><span t-field="line.jumlah"/></td>
+                                        <td style="border: 1px solid black;"><span t-field="line.tonase_cbm"/></td>
+                                        <td style="border: 1px solid black;"><span t-field="line.keterangan"/></td>
+                                    </tr>
+                                </t>
+                                <t t-foreach="range(10 - len(doc.delivery_line_ids))" t-as="j">
+                                   <tr>
+                                        <td style="border: 1px solid black; color: white;">.</td>
+                                        <td style="border: 1px solid black;"></td>
+                                        <td style="border: 1px solid black;"></td>
+                                        <td style="border: 1px solid black;"></td>
+                                        <td style="border: 1px solid black;"></td>
+                                        <td style="border: 1px solid black;"></td>
+                                        <td style="border: 1px solid black;"></td>
+                                   </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        
+                        <p class="mt-1">
+                            *Barang telah diterima dengan jumlah dan jenis yang benar dan baik
+                        </p>
+
+                        <div class="footer">
+                            <div class="row">
+                                <div class="col-4 text-center">
+                                    Checker<br/><br/><br/><br/>
+                                    (___________________)
+                                </div>
+                                <div class="col-4 text-center">
+                                    Penerima,<br/><br/><br/><br/>
+                                    (___________________)
+                                </div>
+                                <div class="col-4 text-center">
+                                    Supir<br/><br/><br/><br/>
+                                    (___________________)
+                                </div>
+                            </div>
+                            <div class="text-center mt-4" style="font-size: 9px;">
+                                Putih: untuk angkutan &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; Merah: untuk Pabrik &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; Kuning: untuk PT Alfa Omega Sukses &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; Hijau: arsip
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

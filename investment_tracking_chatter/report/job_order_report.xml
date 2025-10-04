@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_report_job_order" model="ir.actions.report">
+            <field name="name">Job Order Report</field>
+            <field name="model">alfa.job.wip</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">investment_tracking_chatter.report_job_order_template</field>
+            <field name="report_file">investment_tracking_chatter.report_job_order_template</field>
+            <field name="binding_model_id" ref="model_alfa_job_wip"/>
+            <field name="binding_type">action</field>
+        </record>
+
+        <template id="report_job_order_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <h2>Job Order Report</h2>
+                            <p><strong>Report Date:</strong> <span t-field="doc.create_date" t-options='{"widget": "date"}'/></p>
+                            <hr/>
+
+                            <div id="job_details" class="row mt32 mb32">
+                                <div class="col-6">
+                                    <strong>Job Number:</strong> <span t-field="doc.name"/><br/>
+                                    <strong>Status:</strong> <span t-field="doc.state"/><br/>
+
+                                    <t t-if="doc.job_name">
+                                        <strong>Job Name:</strong> <span t-esc="doc.job_name"/><br/>
+                                    </t>
+
+                                    <t t-if="doc.partner_id">
+                                        <strong>Customer:</strong> <span t-field="doc.partner_id.name"/><br/>
+                                    </t>
+
+                                    <t t-if="doc.quotation_id">
+                                        <strong>Source Quotation:</strong> <span t-field="doc.quotation_id.name"/><br/>
+                                    </t>
+                                </div>
+                                <div class="col-6">
+                                    <strong>Funding Goal:</strong> <span t-field="doc.funding_goal" t-options='{"widget": "monetary", "display_currency": user.company_id.currency_id}'/><br/>
+                                    <strong>Total Paid Funding:</strong> <span t-field="doc.funding_amount" t-options='{"widget": "monetary", "display_currency": user.company_id.currency_id}'/><br/>
+                                </div>
+                            </div>
+
+                            <t t-if="doc.project_description">
+                                <h4>Project Description</h4>
+                                <p><t t-esc="doc.project_description"/></p>
+                                <hr/>
+                            </t>
+
+                            <h4>Financial Summary</h4>
+                            <table class="table table-sm">
+                                <tr>
+                                    <td>Total Customer Payments:</td>
+                                    <td class="text-right">
+                                        <span t-field="doc.total_payment_amount" t-options='{"widget": "monetary", "display_currency": user.company_id.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Total Vendor Bills:</td>
+                                    <td class="text-right">
+                                        <span t-field="doc.total_bill_amount" t-options='{"widget": "monetary", "display_currency": user.company_id.currency_id}'/>
+                                    </td>
+                                </tr>
+                            </table>
+                            <hr/>
+
+                            <!-- <h4>Financial Details</h4>
+
+                            <h5>Funding Transactions</h5>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Reference</th>
+                                        <th>Date</th>
+                                        <th>Investor</th>
+                                        <th>Detail</th>
+                                        <th class="text-right">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="doc.funding_ids" t-as="line">
+                                        <td><span t-field="line.name"/></td>
+                                        <td><span t-field="line.transaction_date"/></td>
+                                        <td><span t-field="line.investor_id.name"/></td>
+                                        <td><span t-field="line.detail"/></td>
+                                        <td class="text-right"><span t-field="line.amount" t-options='{"widget": "monetary", "display_currency": user.company_id.currency_id}'/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <h5 class="mt-4">Customer Payments Details</h5>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Reference</th>
+                                        <th>Date</th>
+                                        <th>Detail</th>
+                                        <th class="text-right">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="doc.customer_payment_ids" t-as="line">
+                                        <td><span t-field="line.name"/></td>
+                                        <td><span t-field="line.payment_date"/></td>
+                                        <td><span t-field="line.detail"/></td>
+                                        <td class="text-right"><span t-field="line.amount" t-options='{"widget": "monetary", "display_currency": user.company_id.currency_id}'/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <h5 class="mt-4">Vendor Bills Details</h5>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Reference</th>
+                                        <th>Date</th>
+                                        <th>Vendor</th>
+                                        <th>Detail</th>
+                                        <th class="text-right">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="doc.vendor_bill_ids" t-as="line">
+                                        <td><span t-field="line.name"/></td>
+                                        <td><span t-field="line.date"/></td>
+                                        <td><span t-field="line.vendor_name"/></td>
+                                        <td><span t-field="line.detail"/></td>
+                                        <td class="text-right"><span t-field="line.amount" t-options='{"widget": "monetary", "display_currency": user.company_id.currency_id}'/></td>
+                                    </tr>
+                                </tbody>
+                            </table> -->
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>
